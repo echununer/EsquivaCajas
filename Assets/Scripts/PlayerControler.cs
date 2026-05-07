@@ -4,21 +4,28 @@ using UnityEngine;
 
 public class PlayerControler : MonoBehaviour
 {
-    // Start is called before the first frame update
+    private float posicionInicial;
+
     void Start()
     {
-        
+        posicionInicial = transform.position.x;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown (KeyCode.D))
+        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
         {
-            transform.Translate(3,0,0);
-        } else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown (KeyCode.A))
+            if (transform.position.x < posicionInicial + 3f)
+            {
+                transform.Translate(3, 0, 0);
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
         {
-            transform.Translate(-3,0,0);
+            if (transform.position.x > posicionInicial -3f)
+            {
+                transform.Translate(-3, 0, 0);
+            }
         }
     }
 }

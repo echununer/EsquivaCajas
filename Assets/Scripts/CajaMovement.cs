@@ -5,6 +5,7 @@ using UnityEngine;
 public class CajaMovement : MonoBehaviour
 {
     public float speed = 2f;
+    public float nuevaspeed = 0.15f;
     float initialYValue;
 
     // Start is called before the first frame update
@@ -32,10 +33,11 @@ public class CajaMovement : MonoBehaviour
         {
             newPosition.x = 0;
         } else {
-            newPosition.x = 2;
+            newPosition.x = 3;
         }
         
         newPosition.y = initialYValue;
         transform.position = newPosition;
+        speed += nuevaspeed;
     }
 }

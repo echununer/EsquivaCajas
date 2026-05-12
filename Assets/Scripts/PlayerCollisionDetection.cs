@@ -10,6 +10,7 @@ public class PlayerCollisionDetection : MonoBehaviour
         if (col.gameObject.CompareTag("Caja"))
         {
             Destroy(gameObject);
+            Contador.jugando = false;
         }
     }
     }
